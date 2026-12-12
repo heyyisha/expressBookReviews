@@ -62,6 +62,26 @@ regd_users.put("/auth/review/:isbn", (req, res) => {
     });
 });
 
+
+// Delete a book review
+regd_users.delete("/auth/review/:isbn", (req, res) => {
+    const isbn = req.params.isbn;
+    const username = req.user.username;
+
+    if (!books[isbn]) {
+        return res.status(404).json({ message: "Book not found" });
+    }
+
+    if (!books[isbn].reviews[username]) {
+        return res.status(404).json({ message: "Review not found" });
+    }
+
+    delete books[isbn].reviews[username];
+
+    return res.status(200).json({
+        message: "Review deleted successfully"
+    });
+});
 module.exports.authenticated = regd_users;
 module.exports.authenticatedUser = authenticatedUser;
 module.exports.isValid = isValid;

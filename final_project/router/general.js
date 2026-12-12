@@ -10,12 +10,21 @@ const public_users = express.Router();
 
 // Register new user (we will complete authentication after checking auth_users.js)
 public_users.post("/register", (req, res) => {
-    return res.status(501).json({ message: "Registration pending implementation" });
-});
+    const { username, password } = req.body;
 
-// Get all books
-public_users.get('/', (req, res) => {
-    return res.status(200).json(books);
+    if (!username || !password) {
+        return res.status(400).json({ message: "Username and password required" });
+    }
+
+    if (isValid(username)) {
+        return res.status(409).json({ message: "User already exists" });
+    }
+
+    users.push({ username, password });
+
+    return res.status(200).json({
+        message: "User successfully registered"
+    });
 });
 
 // Get book by ISBN
